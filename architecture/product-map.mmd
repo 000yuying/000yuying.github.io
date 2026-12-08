@@ -1,0 +1,8 @@
+flowchart TD
+  H[開發者] --> O[本機 Agent Office]
+  O --> R[獨立 Git repos]
+  R --> C[GitHub Actions]
+  C --> D[雲端 Demo / 安裝檔]
+  V[訪客] --> P[Portal / Architecture Hub]
+  P --> D
+  P --> G[遊戲入口]

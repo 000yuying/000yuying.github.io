@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-08",
+  "projects": [
+    {
+      "id": "shiftflow",
+      "name": "ShiftFlow",
+      "kind": "排班系統",
+      "features": [
+        "排班條件管理：維護員工、班別與各時段人力需求",
+        "自動排班：一鍵產生週班表，條件衝突時提示無法排定的原因",
+        "人力缺口檢視：於週班表標示人力不足的時段",
+        "角色權限控管：管理者可保存與載入班表，檢視者僅能查閱",
+        "API 文件：提供 Swagger 互動式 API 文件"
+      ],
+      "summary": "餐飲、零售等多班制門市排班時，需同時兼顧員工可用時段、各時段人力需求與工時公平性。人工排班耗時且容易出錯，人員異動時更需全面重排。本系統將上述條件模型化，由求解器自動產生符合限制的週班表。",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "OR-Tools",
+        "SQLAlchemy",
+        "SQLite",
+        "Vue",
+        "Swagger",
+        "Postman"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/projects/shiftflow-1.jpg",
+          "alt": "ShiftFlow 週班表：摘要卡顯示 42 人次排班、需求覆蓋率 100%，下方為 12 位員工的一週早中晚班表"
+        },
+        {
+          "src": "assets/projects/shiftflow-2.jpg",
+          "alt": "ShiftFlow 本週排班摘要卡與團隊週班表特寫，標示已排滿班數的員工"
+        },
+        {
+          "src": "assets/projects/shiftflow-3.jpg",
+          "alt": "ShiftFlow 需求管理頁：設定一週每天早班、中班、晚班的需求人數"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "限制式最佳化求解",
+          "detail": "以 Google OR-Tools 將員工可用時段、各班人力需求與班數上限轉為數學限制條件，2 秒內自動算出可行班表；條件互相衝突時明確提示無解。"
+        },
+        {
+          "title": "防暴力破解登入",
+          "detail": "以「帳號＋來源 IP」為單位計算登入失敗次數，60 秒內錯誤 5 次即暫停登入，同一台電腦的其他帳號不受牽連。"
+        },
+        {
+          "title": "API 契約與輸入防護",
+          "detail": "以 OpenAPI 定義介面並以 Postman 驗證；拒絕過大或跨來源的請求。"
+        }
+      ],
+      "accent": "#2541D6"
+    },
+    {
+      "id": "flowerp",
+      "name": "FlowERP",
+      "kind": "進銷存系統",
+      "features": [
+        "營運儀表板：即時掌握低庫存品項、當日入庫量與待點收單據",
+        "條碼點收：掃描或輸入單號帶出入庫單，逐項核對品項",
+        "依實收入帳：以實收數量、儲位與品況入帳，差異可追溯",
+        "角色權限控管：區分入庫人員與檢視者的操作權限",
+        "API 文件：提供 Swagger 互動式 API 文件"
+      ],
+      "summary": "中小型倉儲常見到貨數量與採購單不符，或因網路不穩重複送出，導致帳面庫存與實際庫存不一致。本系統以實際點收結果作為入帳依據，並確保入庫作業具冪等性，維持庫存資料的正確與可追溯。",
+      "tech": [
+        "Go",
+        "Laravel Go",
+        "PostgreSQL",
+        "Vue",
+        "TypeScript",
+        "OpenAPI"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/projects/flowerp-1.jpg",
+          "alt": "FlowERP 庫存總覽儀表板：庫存品項、今日入庫、低庫存與待確認入庫卡片，近 30 天入庫長條圖及低庫存提醒"
+        },
+        {
+          "src": "assets/projects/flowerp-2.jpg",
+          "alt": "FlowERP 點收入庫：入庫單逐項填寫實收數量、儲位與品況，數量不符時標示與預計不符"
+        },
+        {
+          "src": "assets/projects/flowerp-3.jpg",
+          "alt": "FlowERP 近 30 天入庫件數長條圖，含每日平均線與單日件數"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "冪等設計",
+          "detail": "每筆入庫請求帶有唯一識別碼（Idempotency-Key），網路重送時系統只會入帳一次，避免庫存重複增加。"
+        },
+        {
+          "title": "交易與併發控制",
+          "detail": "多人同時點收同一商品時，以 PostgreSQL 資料庫交易確保庫存計算不互相覆蓋，並以專屬測試資料庫模擬併發情境驗證。"
+        },
+        {
+          "title": "前後端分離",
+          "detail": "後端以 Go 提供 REST API，前端使用 Vue＋TypeScript，介面規格以 OpenAPI 文件管理。"
+        }
+      ],
+      "accent": "#0F766E"
+    },
+    {
+      "id": "pocketpos",
+      "name": "PocketPOS",
+      "kind": "離線收銀",
+      "features": [
+        "觸控收銀：商品點選、數量調整與找零自動計算",
+        "離線結帳：網路中斷時仍可持續完成交易",
+        "本機資料保存：交易紀錄保存於本機，重新整理不遺失",
+        "備份與還原：店長可匯出備份，並於其他裝置還原",
+        "角色權限控管：區分店長與收銀員的操作權限"
+      ],
+      "summary": "門市收銀高度依賴網路，連線一旦中斷便無法結帳，直接影響營運。本系統採離線優先（Offline-first）設計，交易先保存於本機，確保斷線期間仍可正常收銀，並提供資料備份與還原機制。",
+      "tech": [
+        "Rust",
+        "Laravel Rust",
+        "SQLite",
+        "Vue",
+        "TypeScript",
+        "IndexedDB"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/projects/pocketpos-1.jpg",
+          "alt": "PocketPOS 收銀台：商品實拍照片格與帳單欄，4 件合計 $280，實收 $500 找零 $220"
+        },
+        {
+          "src": "assets/projects/pocketpos-2.jpg",
+          "alt": "PocketPOS 帳單欄與現金收款區特寫：數量調整、快速金額按鈕與收款按鈕"
+        },
+        {
+          "src": "assets/projects/pocketpos-3.jpg",
+          "alt": "PocketPOS 甜點分類商品格：檸檬塔、草莓蛋糕、巧克力蛋糕等實拍照片與售價"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "離線優先架構",
+          "detail": "交易先寫入瀏覽器內建資料庫（IndexedDB），不需網路即可完成結帳。"
+        },
+        {
+          "title": "離線安全控管",
+          "detail": "斷線時登出先在本機鎖定，恢復連線後再至伺服器撤銷登入，防止離線狀態遭冒用。"
+        },
+        {
+          "title": "網頁安全防護",
+          "detail": "後端以 Rust 實作，使用 Session Cookie 搭配 CSRF 權杖，防止跨站偽造請求。"
+        }
+      ],
+      "accent": "#C2410C"
+    },
+    {
+      "id": "minimarket",
+      "name": "MiniMarket",
+      "kind": "購物網站",
+      "features": [
+        "商品瀏覽：依分類瀏覽與關鍵字搜尋，加入購物車",
+        "訪客下單：免註冊即可下單，並可依訂單編號查詢",
+        "訂單管理後台：檢視新訂單、備貨中與已完成訂單，並推進處理狀態",
+        "庫存提示：自動標示售完與低庫存商品",
+        "角色權限控管：店長可執行操作，店員僅能檢視"
+      ],
+      "summary": "電商系統的兩大風險在於前端價格遭竄改，以及高併發下的庫存超賣。本系統由伺服器端統一計算金額，並於下單時鎖定庫存，確保多人同時購買時交易金額與庫存數量仍維持正確。Android App 規劃中。",
+      "tech": [
+        "Kotlin",
+        "Spring Boot",
+        "PostgreSQL",
+        "Flyway",
+        "Postman"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/projects/minimarket-1.jpg",
+          "alt": "MiniMarket 購物頁首屏：商品分類、本週主打咖啡豆橫幅、快沒貨提醒與商品實拍照片卡片"
+        },
+        {
+          "src": "assets/projects/minimarket-2.jpg",
+          "alt": "MiniMarket 店家後台摘要卡（新訂單、備貨中、已完成、需要補貨）與近 14 天訂單長條圖"
+        },
+        {
+          "src": "assets/projects/minimarket-3.jpg",
+          "alt": "MiniMarket 店家後台訂單表：依狀態分頁籤，列出訂單金額、狀態與開始備貨、標記完成操作"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "伺服器端計價",
+          "detail": "訂單金額一律由後端依資料庫價格重新計算，前端無法竄改價格。"
+        },
+        {
+          "title": "防止超賣",
+          "detail": "下單時以資料庫列鎖定（SELECT … FOR UPDATE）鎖住庫存，同一時間只有一筆訂單能扣減，庫存不會變成負數。"
+        },
+        {
+          "title": "防止重複下單",
+          "detail": "下單請求帶有唯一識別碼（Idempotency-Key），重複送出只會成立一筆訂單；資料庫結構以 Flyway 進行版本管理。"
+        }
+      ],
+      "accent": "#0A6E8F"
+    },
+    {
+      "id": "seclab",
+      "name": "Security Lab",
+      "kind": "資安學習網站",
+      "features": [
+        "結構化課程：10 堂資安基礎課程，涵蓋 CIA、TLS 至 OAuth 2.0",
+        "互動式教材：每堂課包含概念說明、互動圖解與實務案例",
+        "課後測驗：每課附測驗題，檢核學習成效",
+        "複習工具：提供記憶卡與專有名詞表",
+        "免註冊學習：學習進度保存於瀏覽器"
+      ],
+      "summary": "資安知識分散於標準文件與技術文章，對後端工程師而言門檻高且缺乏系統性。本平台將 CIA、TLS、OAuth 2.0 等核心概念整理為 10 堂結構化課程，結合互動圖解、實務案例與測驗，並標註 NIST、IETF RFC 等權威來源。",
+      "tech": [
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "IndexedDB",
+        "Go",
+        "Chi",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/projects/seclab-1.jpg",
+          "alt": "Security Lab 課程庫：繼續上次學習提示、課程卡片進度狀態與篩選面板"
+        },
+        {
+          "src": "assets/projects/seclab-2.jpg",
+          "alt": "Security Lab 課程大綱：展開單元一、單元二，列出各課完成、進行中與未開始狀態"
+        },
+        {
+          "src": "assets/projects/seclab-3.jpg",
+          "alt": "Security Lab TLS 課程的互動時序圖：逐步播放 TLS 1.3 握手訊息與互動流程控制"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "內容與程式分離",
+          "detail": "課程以版本化 JSON 管理，每課附 NIST、IETF RFC 等來源與授權資訊，更新內容不需修改程式。"
+        },
+        {
+          "title": "互動式圖解",
+          "detail": "時序圖、網路拓撲、資料轉換等圖解可逐步播放或調整參數，幫助理解抽象的通訊流程。"
+        },
+        {
+          "title": "全端架構",
+          "detail": "前端 React＋TypeScript，後端 Go（Chi）＋PostgreSQL，以 Docker Compose 一鍵建立開發環境。"
+        }
+      ],
+      "accent": "#5B3FD0"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "diagrams": [
+    {
+      "id": "portfolio",
+      "title": "專案關係",
+      "description": "Portal 展示各作品；Office 集中管理每個獨立 Repo 的任務與 PR；共用工程規範讓每個專案遵守同一套開發規則。",
+      "sourcePath": "architecture/portfolio.mmd",
+      "status": "現況"
+    },
+    {
+      "id": "claude-codex",
+      "title": "AI Agent 協作流程",
+      "description": "我先定義需求和驗收標準，Claude 拆任務並派工給 Codex；Codex 在獨立的工作目錄寫程式、跑測試並留下交接紀錄，最後由我審查、決定能不能合併。",
+      "sourcePath": "architecture/claude-codex.mmd",
+      "status": "現況"
+    },
+    {
+      "id": "product-map",
+      "title": "產品關聯",
+      "description": "我在本機用 Office 管理各 Repo，透過 CI 產出展示站或安裝檔；訪客從 Portal 進入各作品。",
+      "sourcePath": "architecture/product-map.mmd",
+      "updatedAt": "2026-12-05",
+      "version": "概念規劃 v1",
+      "status": "規劃中"
+    },
+    {
+      "id": "deployment",
+      "title": "部署規劃",
+      "description": "訪客經 Cloudflare 連到靜態的 Portal，或透過 Tunnel 連到各產品服務；Office 只在本機執行，不對外開放。",
+      "sourcePath": "architecture/deployment.mmd",
+      "updatedAt": "2026-12-05",
+      "version": "概念規劃 v1",
+      "status": "規劃中"
+    },
+    {
+      "id": "ci-cd",
+      "title": "開發與交付流程",
+      "description": "每個需求開一個任務分支和 PR，自動檢查通過、我核准後才合併（現況）；正式發布前先在測試環境驗證，健康檢查失敗就回復上一版（規劃中）。",
+      "sourcePath": "architecture/ci-cd.mmd",
+      "updatedAt": "2026-12-05",
+      "version": "概念規劃 v1",
+      "status": "部分規劃中"
+    },
+    {
+      "id": "agent-office",
+      "title": "Office 派工規劃",
+      "description": "下一步要讓 Office 直接派工給 Agent、監看進度並能隨時停止；執行紀錄和測試結果仍由我審查。",
+      "sourcePath": "architecture/agent-office.mmd",
+      "updatedAt": "2026-12-05",
+      "version": "概念規劃 v1",
+      "status": "規劃中"
+    }
+  ]
+}
