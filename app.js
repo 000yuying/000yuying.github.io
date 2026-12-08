@@ -73,23 +73,23 @@ function detailSection(label,title) {const section=node('section','detail-sectio
 function renderDetail() {
   const project=projects.find(p=>p.id==='flowerp');
   const detail=$('#detail-view');const back=node('a','breadcrumb-link','cd ../projects');back.href='#projects';detail.append(back);
-  const head=node('header','detail-head');const title=node('h1','','FlowERP');title.id='detail-title';head.append(node('p','section-kicker','PROJECT / FLOWERP'),title,node('p','role','進銷存系統 / 從點收，到正確入帳'));
+  const head=node('header','detail-head');const title=node('h1','','FlowERP');title.id='detail-title';head.append(node('p','section-kicker','PROJECT / FLOWERP'),title,node('p','role','進銷存系統'));
   const meta=node('div','detail-meta');meta.append(node('span','pill','IN_DEVELOPMENT'),tags(project));head.append(meta,node('p','',project.summary));detail.append(head);
   const window=node('div','window');const bar=node('div','window-bar');bar.append(traffic(),node('span','','flowerp / inventory-overview'),node('span','','點擊放大'));window.append(bar,imageButton(project.screenshots[0],'detail-main-shot'));detail.append(window);
-  const split=node('div','detail-split');const problem=detailSection('THE PROBLEM','到貨不一定等於帳面數量');problem.append(node('p','','到貨短少、品項異常，或網路不穩造成重複送出，都可能讓帳面庫存與實際庫存不一致。系統需要記住「實際收到什麼」，並確保每筆入庫只計算一次。'));
-  const features=detailSection('WHAT IT DOES','讓點收結果成為可靠紀錄');const ul=node('ul');ul.append(...project.features.map(feature=>node('li','',feature)));features.append(ul);split.append(problem,features);detail.append(split);
-  const operation=detailSection('WALKTHROUGH','從到貨，到庫存更新');operation.classList.add('operation');operation.append(node('p','','選擇步驟，閱讀操作畫面與資料處理方式。此處為操作導覽，不會連線或寫入產品資料。'));
+  const split=node('div','detail-split');const problem=detailSection('THE PROBLEM','使用情境');problem.append(node('p','','到貨短少、品項異常，或網路不穩造成重複送出，都可能讓帳面庫存與實際庫存不一致。系統需要記住「實際收到什麼」，並確保每筆入庫只計算一次。'));
+  const features=detailSection('WHAT IT DOES','主要功能');const ul=node('ul');ul.append(...project.features.map(feature=>node('li','',feature)));features.append(ul);split.append(problem,features);detail.append(split);
+  const operation=detailSection('WALKTHROUGH','入庫操作流程');operation.classList.add('operation');operation.append(node('p','','選擇步驟，查看各階段的操作與處理方式。'));
   const controls=node('div','operation-controls');const output=node('div','operation-output');output.setAttribute('aria-live','polite');
   const steps=[['01 查找單據','輸入或掃描入庫單號，帶出品項與預計數量，先確認這次要點收的內容。'],['02 核對實收','依實際收到的數量、儲位與品況填寫。若與預計不同，保留差異，讓後續查詢有依據。'],['03 確認入帳','後端以唯一請求識別碼避免重複入帳，並在資料庫交易內更新庫存及入庫紀錄。']];
   steps.forEach(([name,text],index)=>{const button=node('button','',name);button.type='button';button.setAttribute('aria-pressed',String(index===0));button.addEventListener('click',()=>{output.textContent=text;for(const sibling of controls.children)sibling.setAttribute('aria-pressed',String(sibling===button));});controls.append(button);});output.textContent=steps[0][1];operation.append(controls,output);detail.append(operation);
   const gallery=node('div','detail-gallery');for(const shot of project.screenshots.slice(1)){const figure=node('figure');figure.append(imageButton(shot),node('figcaption','',shot.alt));gallery.append(figure);}detail.append(gallery);
-  const architecture=detailSection('ARCHITECTURE','資料正確性，放在後端處理');architecture.append(node('p','','Vue 負責點收與呈現；Go API 處理登入、入庫規則與請求去重；PostgreSQL 以交易協調入庫紀錄與庫存更新。'));
+  const architecture=detailSection('ARCHITECTURE','系統架構');architecture.append(node('p','','Vue 負責點收與呈現；Go API 處理登入、入庫規則與請求去重；PostgreSQL 以交易協調入庫紀錄與庫存更新。'));
   // 固定且經審查的 SVG，不插入資料來源中的 HTML。
   const diagram=document.createElementNS('http://www.w3.org/2000/svg','svg');diagram.setAttribute('viewBox','0 0 800 230');diagram.setAttribute('class','diagram');diagram.setAttribute('role','img');diagram.setAttribute('aria-label','Vue 操作介面經 Go API 將入庫與庫存更新寫入 PostgreSQL，交易成功後回傳結果。');
   const svgNode=(name,attributes,text)=>{const element=document.createElementNS(diagram.namespaceURI,name);for(const [key,value] of Object.entries(attributes))element.setAttribute(key,value);if(text)element.textContent=text;return element;};
   for(const [x,label,sub] of [[25,'Vue + TypeScript','點收 / 庫存介面'],[290,'Go API','規則 / 去重 / 權限'],[555,'PostgreSQL','交易 / 入庫 / 庫存']]){diagram.append(svgNode('rect',{x,y:55,width:220,height:105,rx:5}),svgNode('text',{x:x+110,y:98,'text-anchor':'middle'},label),svgNode('text',{x:x+110,y:129,'text-anchor':'middle'},sub));}
   diagram.append(svgNode('path',{d:'M245 105h45m-8-6 8 6-8 6 M510 105h45m-8-6 8 6-8 6'}),svgNode('text',{x:400,y:203,'text-anchor':'middle'},'HTTP request / database transaction'));architecture.append(diagram);detail.append(architecture);
-  const engineering=detailSection('ENGINEERING NOTES','從失敗情境，推回系統設計');const report=node('dl','window report');for(const highlight of project.highlights)report.append(node('dt','',`$ ${highlight.title}`),node('dd','',highlight.detail));report.append(node('dt','','$ delivery.status'),node('dd','','核心入庫流程已有本機驗證紀錄；人工驗收、效能量測與備份還原仍待完成，尚未正式部署。'));engineering.append(report);detail.append(engineering);
+  const engineering=detailSection('ENGINEERING NOTES','工程設計');const report=node('dl','window report');for(const highlight of project.highlights)report.append(node('dt','',`$ ${highlight.title}`),node('dd','',highlight.detail));report.append(node('dt','','$ project.status'),node('dd','','開發中。登入、進貨入庫、庫存更新與重送處理已有驗證；效能量測、備份還原與正式部署尚未完成。'));engineering.append(report);detail.append(engineering);
 }
 function route() {
   const target=location.hash.slice(1);const detail=target==='project/flowerp';
