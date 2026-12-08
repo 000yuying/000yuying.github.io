@@ -1,9 +1,0 @@
-flowchart TD
-  H[人工規劃與核准] --> O[Office 管理端]
-  O --> Q[任務佇列]
-  Q --> R[受控 Runner]
-  R --> A[Agent A / worktree A]
-  R --> B[Agent B / worktree B]
-  A --> L[執行紀錄與測試]
-  B --> L
-  L --> H

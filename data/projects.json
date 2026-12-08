@@ -19,6 +19,7 @@
         "FastAPI",
         "OR-Tools",
         "SQLAlchemy",
+        "PostgreSQL",
         "SQLite",
         "Vue",
         "Swagger",
@@ -41,7 +42,7 @@
       "highlights": [
         {
           "title": "限制式最佳化求解",
-          "detail": "以 Google OR-Tools 將員工可用時段、各班人力需求與班數上限轉為數學限制條件，2 秒內自動算出可行班表；條件互相衝突時明確提示無解。"
+          "detail": "以 Google OR-Tools 將員工可用時段、各班人力需求與班數上限轉為數學限制條件，求解時間上限設為 2 秒，在時限內自動算出可行班表；條件互相衝突時明確提示無解。"
         },
         {
           "title": "防暴力破解登入",
@@ -65,7 +66,7 @@
         "角色權限控管：區分入庫人員與檢視者的操作權限",
         "API 文件：提供 Swagger 互動式 API 文件"
       ],
-      "summary": "中小型倉儲常見到貨數量與採購單不符，或因網路不穩重複送出，導致帳面庫存與實際庫存不一致。本系統以實際點收結果作為入帳依據，並確保入庫作業具冪等性，維持庫存資料的正確與可追溯。",
+      "summary": "中小型倉儲常見到貨數量與採購單不符，或因網路不穩重複送出，導致帳面庫存與實際庫存不一致。本系統以實際點收結果作為入帳依據，並確保同一筆入庫即使重複送出也只入帳一次，維持庫存資料的正確與可追溯。",
       "tech": [
         "Go",
         "Laravel Go",
@@ -222,8 +223,7 @@
         "IndexedDB",
         "Go",
         "Chi",
-        "PostgreSQL",
-        "Docker"
+        "PostgreSQL"
       ],
       "screenshots": [
         {
@@ -246,11 +246,11 @@
         },
         {
           "title": "互動式圖解",
-          "detail": "時序圖、網路拓撲、資料轉換等圖解可逐步播放或調整參數，幫助理解抽象的通訊流程。"
+          "detail": "時序圖、網路拓樸、資料轉換等圖解可逐步播放或調整參數，幫助理解抽象的通訊流程。"
         },
         {
           "title": "全端架構",
-          "detail": "前端 React＋TypeScript，後端 Go（Chi）＋PostgreSQL，以 Docker Compose 一鍵建立開發環境。"
+          "detail": "前端 React＋TypeScript，後端 Go（Chi）＋PostgreSQL，前後端介面以 HTTP 契約測試驗證。"
         }
       ],
       "accent": "#5B3FD0"
