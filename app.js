@@ -1,6 +1,7 @@
 import {siteConfig} from './site-config.js';
 import {resolveCommand} from './lib/terminal.js';
 import {workflow} from './lib/workflow.js';
+import {resolveRoute,layoutDiagram} from './lib/project-detail.js';
 const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
 $('#back-to-top').addEventListener('click',event=>{event.preventDefault();window.scrollTo({top:0,behavior:'auto'});$('#main').focus({preventScroll:true});});
@@ -23,30 +24,19 @@ function imageButton(shot,className='shot-button') {
 }
 $('#close-image').addEventListener('click',()=>$('#image-dialog').close());
 $('#image-dialog').addEventListener('click',event=>{if(event.target === $('#image-dialog')){const box=event.target.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)event.target.close();}});
-const shortDescriptions={
-  shiftflow:'將員工可用時段、人力需求與工時限制轉為條件，產生可行的週班表。',
-  flowerp:'以實際點收結果入帳，處理重送與同時操作，讓庫存維持正確且可追溯。',
-  pocketpos:'交易優先保存於本機；網路中斷時仍能結帳，並支援備份與還原。',
-  minimarket:'從商品瀏覽到訪客下單，由後端計價與鎖定庫存，處理重送與超賣。',
-  office:'彙整多個專案的任務、分支與驗收證據，讓 AI 協作有清楚的管理邊界。',
-  seclab:'用結構化課程、互動圖解與課後測驗，逐步理解資安基礎。',
-};
 let projects=[];
+let collaboration=null;
 let filter='all';
 let technology='';
 function renderProjects() {
   const selected=projects.filter(p=>(filter==='all'||(filter==='tools' ? ['office','seclab'].includes(p.id) : !['office','seclab'].includes(p.id)))&&(!technology||p.tech.includes(technology)));
   const cards=selected.map(project=>{
     const card=node('article','project-card');card.id=`card-${project.id}`;
-    const bar=node('div','project-titlebar');const file=node('span','project-file');file.append(traffic(),node('span','',`projects / ${project.id}`));bar.append(file,node('span','project-status','IN DEVELOPMENT'));
+    const bar=node('div','project-titlebar');const file=node('span','project-file');file.append(traffic(),node('span','',`projects / ${project.id}`));bar.append(file,node('span','project-status',project.status.label));
     const cover=node('div','project-cover');cover.append(imageButton(project.screenshots[0]));
     const body=node('div','project-body');const heading=node('div','project-name-row');heading.append(node('h3','',project.name),node('span','project-kind',project.kind));
-    body.append(heading,node('p','project-summary',shortDescriptions[project.id]),tags(project));
-    const bottom=node('div','project-bottom');
-    if(project.id==='flowerp'){const link=node('a','','閱讀專案');link.href='#project/flowerp';bottom.append(link);}
-    else {
-      const details=node('details','project-summary-toggle');details.append(node('summary','','功能與設計'));const ul=node('ul');ul.append(...project.features.map(feature=>node('li','',feature)));details.append(ul);body.append(details);
-    }
+    body.append(heading,node('p','project-summary',project.cardSummary),tags(project));
+    const bottom=node('div','project-bottom');const link=node('a','','閱讀專案');link.href=`#project/${project.id}`;link.setAttribute('aria-label',`閱讀專案：${project.name}`);bottom.append(link,node('span','',`資料日期 ${project.status.asOf}`));
     body.append(bottom);card.append(bar,cover,body);return card;
   });
   $('#project-list').replaceChildren(...cards);
@@ -70,30 +60,58 @@ function selectWorkflow(index) {
 for(const [index,step] of workflow.entries()) {const button=node('button');button.type='button';button.append(node('small','',`$ ${step.command}`),node('span','',step.name));button.addEventListener('click',()=>selectWorkflow(index));$('#workflow-steps').append(button);}
 selectWorkflow(0);
 function detailSection(label,title) {const section=node('section','detail-section');section.append(node('p','section-kicker',label),node('h2','',title));return section;}
-function renderDetail() {
-  const project=projects.find(p=>p.id==='flowerp');
-  const detail=$('#detail-view');const back=node('a','breadcrumb-link','cd ../projects');back.href='#projects';detail.append(back);
-  const head=node('header','detail-head');const title=node('h1','','FlowERP');title.id='detail-title';head.append(node('p','section-kicker','PROJECT / FLOWERP'),title,node('p','role','進銷存系統'));
-  const meta=node('div','detail-meta');meta.append(node('span','pill','IN DEVELOPMENT'),tags(project));head.append(meta,node('p','',project.summary));detail.append(head);
-  const window=node('div','window');const bar=node('div','window-bar');bar.append(traffic(),node('span','','flowerp / inventory-overview'),node('span','','點擊放大'));window.append(bar,imageButton(project.screenshots[0],'detail-main-shot'));detail.append(window);
-  const split=node('div','detail-split');const problem=detailSection('THE PROBLEM','使用情境');problem.append(node('p','','到貨短少、品項異常，或網路不穩造成重複送出，都可能讓帳面庫存與實際庫存不一致。系統需要記住「實際收到什麼」，並確保每筆入庫只計算一次。'));
-  const features=detailSection('WHAT IT DOES','主要功能');const ul=node('ul');ul.append(...project.features.map(feature=>node('li','',feature)));features.append(ul);split.append(problem,features);detail.append(split);
-  const operation=detailSection('WALKTHROUGH','入庫操作流程');operation.classList.add('operation');operation.append(node('p','','選擇步驟，查看各階段的操作與處理方式。'));
-  const controls=node('div','operation-controls');const output=node('div','operation-output');output.setAttribute('aria-live','polite');
-  const steps=[['01 查找單據','輸入或掃描入庫單號，帶出品項與預計數量，先確認這次要點收的內容。'],['02 核對實收','依實際收到的數量、儲位與品況填寫。若與預計不同，保留差異，讓後續查詢有依據。'],['03 確認入帳','後端以唯一請求識別碼避免重複入帳，並在資料庫交易內更新庫存及入庫紀錄。']];
-  steps.forEach(([name,text],index)=>{const button=node('button','',name);button.type='button';button.setAttribute('aria-pressed',String(index===0));button.addEventListener('click',()=>{output.textContent=text;for(const sibling of controls.children)sibling.setAttribute('aria-pressed',String(sibling===button));});controls.append(button);});output.textContent=steps[0][1];operation.append(controls,output);detail.append(operation);
+function list(items,className) {const ul=node('ul',className);ul.append(...items.map(item=>node('li','',item)));return ul;}
+function collaborationRoles() {
+  const roles=node('dl','ai-roles-list');
+  for(const role of collaboration.roles)roles.append(node('dt','',role.who),node('dd','',role.text));
+  return roles;
+}
+function renderCollaborationHome() {
+  const box=$('#ai-roles');if(!box||!collaboration)return;
+  box.replaceChildren(node('h3','','分工與審查'),collaborationRoles());
+}
+// SVG 只用 setAttribute 設定座標與固定 class；資料文字一律經 textContent 寫入。
+function diagramSvg(layout,architecture,className) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox',`0 0 ${layout.width} ${layout.height}`);svg.setAttribute('class',`diagram ${className}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',layout.label);
+  svg.style.maxWidth=`${layout.width}px`;
+  for(const shape of layout.shapes){const element=document.createElementNS(svg.namespaceURI,shape.tag);for(const [key,value] of Object.entries(shape.attrs))element.setAttribute(key,String(value));if(shape.text!==undefined)element.textContent=shape.text;svg.append(element);}
+  return svg;
+}
+function renderDetail(project) {
+  const detail=$('#detail-view');const info=project.detail;detail.replaceChildren();
+  const back=node('a','breadcrumb-link','cd ../projects');back.href='#projects';detail.append(back);
+  const head=node('header','detail-head');const title=node('h1','',project.name);title.id='detail-title';head.append(node('p','section-kicker',`PROJECT / ${project.id.toUpperCase()}`),title,node('p','role',project.kind));
+  const meta=node('div','detail-meta');const pill=node('span','pill',project.status.label);pill.title=`資料日期 ${project.status.asOf}`;meta.append(pill,tags(project));head.append(meta,node('p','',project.summary));if(project.demo){const demo=node('div','detail-demo');const go=node('a','demo-link',`${project.demo.label} ↗`);go.href=project.demo.url;go.target='_blank';go.rel='noopener noreferrer';demo.append(go,node('span','',project.demo.note));head.append(demo);}detail.append(head);
+  const frame=node('div','window');const bar=node('div','window-bar');bar.append(traffic(),node('span','',`${project.id} / overview`),node('span','','點擊放大'));frame.append(bar,imageButton(project.screenshots[0],'detail-main-shot'));detail.append(frame);
+  const split=node('div','detail-split');const problem=detailSection('THE PROBLEM','使用情境');problem.append(node('p','',info.problem));
+  const features=detailSection('WHAT IT DOES','主要功能');features.append(list(project.features));split.append(problem,features);detail.append(split);
+  const operation=detailSection('WALKTHROUGH','操作流程');operation.classList.add('operation');operation.append(node('p','','選擇步驟，查看各階段的操作與處理方式。'));
+  const controls=node('div','operation-controls');controls.setAttribute('role','group');controls.setAttribute('aria-label','操作流程步驟');const output=node('div','operation-output');output.setAttribute('aria-live','polite');
+  info.walkthrough.forEach((step,index)=>{const button=node('button','',step.title);button.type='button';button.setAttribute('aria-pressed',String(index===0));button.addEventListener('click',()=>{output.textContent=step.text;for(const sibling of controls.children)sibling.setAttribute('aria-pressed',String(sibling===button));});controls.append(button);});
+  output.textContent=info.walkthrough[0].text;operation.append(controls,output);detail.append(operation);
   const gallery=node('div','detail-gallery');for(const shot of project.screenshots.slice(1)){const figure=node('figure');figure.append(imageButton(shot),node('figcaption','',shot.alt));gallery.append(figure);}detail.append(gallery);
-  const architecture=detailSection('ARCHITECTURE','系統架構');architecture.append(node('p','','Vue 負責點收與呈現；Go API 處理登入、入庫規則與請求去重；PostgreSQL 以交易協調入庫紀錄與庫存更新。'));
-  // 固定且經審查的 SVG，不插入資料來源中的 HTML。
-  const diagram=document.createElementNS('http://www.w3.org/2000/svg','svg');diagram.setAttribute('viewBox','0 0 800 230');diagram.setAttribute('class','diagram');diagram.setAttribute('role','img');diagram.setAttribute('aria-label','Vue 操作介面經 Go API 將入庫與庫存更新寫入 PostgreSQL，交易成功後回傳結果。');
-  const svgNode=(name,attributes,text)=>{const element=document.createElementNS(diagram.namespaceURI,name);for(const [key,value] of Object.entries(attributes))element.setAttribute(key,value);if(text)element.textContent=text;return element;};
-  for(const [x,label,sub] of [[25,'Vue + TypeScript','點收 / 庫存介面'],[290,'Go API','規則 / 去重 / 權限'],[555,'PostgreSQL','交易 / 入庫 / 庫存']]){diagram.append(svgNode('rect',{x,y:55,width:220,height:105,rx:5}),svgNode('text',{x:x+110,y:98,'text-anchor':'middle'},label),svgNode('text',{x:x+110,y:129,'text-anchor':'middle'},sub));}
-  diagram.append(svgNode('path',{d:'M245 105h45m-8-6 8 6-8 6 M510 105h45m-8-6 8 6-8 6'}),svgNode('text',{x:400,y:203,'text-anchor':'middle'},'HTTP request / database transaction'));architecture.append(diagram);detail.append(architecture);
-  const engineering=detailSection('ENGINEERING NOTES','工程設計');const report=node('dl','window report');for(const highlight of project.highlights)report.append(node('dt','',`$ ${highlight.title}`),node('dd','',highlight.detail));report.append(node('dt','','$ project.status'),node('dd','','開發中。登入、進貨點收、庫存更新、重送處理、效能量測與備份還原皆已驗證；正式部署尚未完成。'));engineering.append(report);detail.append(engineering);
+  const architecture=detailSection('ARCHITECTURE','系統架構');architecture.append(node('p','',info.architecture.summary));
+  const wide=layoutDiagram(info.architecture,'wide');const tall=layoutDiagram(info.architecture,'tall');
+  const figure=node('figure','diagram-frame');figure.append(diagramSvg(wide,info.architecture,'diagram-wide'),diagramSvg(tall,info.architecture,'diagram-tall'));
+  const flows=node('ol','diagram-flows');flows.append(...wide.flows.map(flow=>node('li','',flow)));figure.append(flows);architecture.append(figure);
+  architecture.append(node('h3','','為什麼選這些技術'),list(info.architecture.reasons));detail.append(architecture);
+  const engineering=detailSection('ENGINEERING NOTES','技術難點與解法');
+  for(const highlight of project.highlights){const report=node('div','window report');const notes=node('dl');for(const [label,key] of [['問題','problem'],['做法','approach'],['取捨','tradeoff']])notes.append(node('dt','',label),node('dd','',highlight[key]));report.append(node('h3','report-title',`$ ${highlight.title}`),notes);engineering.append(report);}
+  detail.append(engineering);
+  if(project.operations?.length){const ops=detailSection('DEPLOYMENT & OPS','部署、安全與維運');for(const item of project.operations){const report=node('div','window report');const notes=node('dl');for(const [label,key] of [['問題','problem'],['做法','approach'],['取捨','tradeoff']])notes.append(node('dt','',label),node('dd','',item[key]));report.append(node('h3','report-title',`$ ${item.title}`),notes);ops.append(report);}detail.append(ops);}
+  const verification=detailSection('VERIFICATION','測試與驗證');verification.append(node('p','',info.verification.basis));
+  const checks=node('ul','evidence-list');for(const item of info.verification.items){const li=node('li');li.append(node('strong','',item.label),node('span','',item.result),node('small','',`來源：${item.source}・資料日期 ${item.asOf}`));checks.append(li);}
+  verification.append(checks,node('p','evidence-ci',`CI 範圍：${info.verification.ci}`));detail.append(verification);
+  const lessons=collaboration?collaboration.examples.filter(example=>example.project===project.id):[];
+  if(lessons.length){const pitfalls=detailSection('LESSONS LEARNED','踩坑紀錄');pitfalls.append(node('p','','開發與驗收過程中實際遇到的問題，以及怎麼發現、怎麼修正。'),list(lessons.map(example=>example.text),'ai-examples'));detail.append(pitfalls);}
 }
 function route() {
-  const target=location.hash.slice(1);const detail=target==='project/flowerp';
-  $('#home-view').hidden=detail;$('#detail-view').hidden=!detail;$('#breadcrumb').textContent=detail?'projects / flowerp':'portfolio';document.title=detail?"FlowERP | Yuying's Side Projects":"Yuying's Side Projects";
+  const resolved=resolveRoute(location.hash,projects);
+  if(resolved.unknown)window.history.replaceState(null,'','#projects');
+  const detail=resolved.view==='detail';const target=detail?'':resolved.target;
+  if(detail)renderDetail(resolved.project);
+  $('#home-view').hidden=detail;$('#detail-view').hidden=!detail;$('#breadcrumb').textContent=detail?`projects / ${resolved.project.id}`:'portfolio';document.title=detail?`${resolved.project.name} | Yuying's Side Projects`:"Yuying's Side Projects";
   for(const link of document.querySelectorAll('[data-section]')){const active=link.dataset.section===(detail?'projects':target||'about');link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}
   if(detail){window.scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true});}
   else if(target)document.getElementById(target)?.scrollIntoView();
@@ -105,12 +123,12 @@ $('#terminal-form').addEventListener('submit',event=>{
   history.push(command);historyIndex=history.length;
   if(result.clear)output.replaceChildren();else{output.append(node('p','accent',`visitor ~ $ ${command}`),node('p','',result.text));while(output.children.length>80)output.firstElementChild.remove();}
   input.value='';output.scrollTop=output.scrollHeight;
-  if(result.navigate){location.hash=result.navigate;if(result.project){filter='all';technology='';renderProjects();requestAnimationFrame(()=>document.getElementById(`card-${result.project}`)?.scrollIntoView());}}
+  if(result.navigate)location.hash=result.navigate;
 });
 $('#terminal-input').addEventListener('keydown',event=>{if(event.key==='ArrowUp'||event.key==='ArrowDown'){event.preventDefault();historyIndex=Math.max(0,Math.min(history.length,historyIndex+(event.key==='ArrowUp'?-1:1)));event.target.value=history[historyIndex]||'';}});
 try {
-  const response=await fetch(asset('data/projects.json'));if(!response.ok)throw new Error('作品載入失敗');const manifest=await response.json();projects=manifest.projects.filter(project=>project.visibility!=='hidden');
+  const response=await fetch(asset('data/projects.json'));if(!response.ok)throw new Error('作品載入失敗');const manifest=await response.json();projects=manifest.projects.filter(project=>project.visibility!=='hidden');collaboration=manifest.collaboration||null;
   $('#project-total').textContent=String(projects.length).padStart(2,'0');
   $('#workspace-summary').textContent=manifest.updatedAt ? `最後更新：${manifest.updatedAt}` : '最後更新：尚未記錄';
-  renderProjects();renderStack();renderDetail();route();
+  renderProjects();renderStack();renderCollaborationHome();route();
 } catch {$('#project-error').hidden=false;}
