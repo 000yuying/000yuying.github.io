@@ -379,7 +379,7 @@ main {
 .why-section h2 {
   font-size:1.05rem
 }
-.why-section p:last-child {
+.why-section > p {
   font-size:14px;
   color:var(--muted);
   line-height:1.95
@@ -1062,7 +1062,7 @@ dialog .window-bar button {
   .why-section .section-kicker {
     margin-bottom:8px
   }
-  .why-section p:last-child {
+  .why-section > p {
     font-size:14px
   }
   .section {
@@ -1197,7 +1197,7 @@ dialog .window-bar button {
 .shot-button img {
   height:auto
 }
-.why-section p:last-child,.project-summary,.workflow-description p,.detail-section p,.detail-section li {
+.why-section > p,.project-summary,.workflow-description p,.detail-section p,.detail-section li {
   font-size:16px
 }
 .operation-output,.report dd {
@@ -1220,7 +1220,7 @@ dialog .window-bar button {
     padding:18px 0;
     gap:10px
   }
-  .why-section p:last-child {
+  .why-section > p {
     line-height:1.85
   }
   .section {
@@ -1242,4 +1242,176 @@ dialog .window-bar button {
     margin-top:15px;
     padding-bottom:9px
   }
+}
+/* PORTAL-S024：我與 AI 的分工、作品詳細頁段落。只使用既有主題變數，不新增色碼。 */
+.ai-roles {
+  margin-top:24px;
+  border-top:1px dashed var(--border);
+  padding-top:18px
+}
+.ai-roles h3 {
+  font:500 14px var(--mono);
+  color:var(--accent);
+  margin:0 0 10px
+}
+.ai-roles:empty {
+  display:none
+}
+.detail-section h3 {
+  font:500 14px var(--mono);
+  color:var(--accent);
+  margin:0 0 10px
+}
+.ai-roles-list {
+  display:grid;
+  grid-template-columns:max-content 1fr;
+  gap:8px 18px;
+  margin:0
+}
+.ai-roles-list dt {
+  font:12px var(--mono);
+  color:var(--accent);
+  padding-top:4px
+}
+.ai-roles-list dd {
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.85
+}
+.ai-roles-note {
+  margin:16px 0 6px;
+  font-size:14px;
+  color:var(--text)
+}
+.ai-roles .ai-examples {
+  margin:0;
+  padding-left:20px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.85
+}
+#detail-view>.detail-section {
+  margin:36px 0
+}
+.detail-section h3 {
+  margin-top:24px
+}
+.diagram-frame {
+  margin:18px 0 0;
+  padding:12px;
+  background:var(--secondary);
+  border:1px solid var(--border);
+  border-radius:4px
+}
+.diagram {
+  margin:0 auto
+}
+.diagram-tall {
+  display:none
+}
+.diagram .diagram-sub {
+  fill:var(--muted);
+  font-size:12px
+}
+.diagram .diagram-marker {
+  fill:var(--bg);
+  stroke:var(--accent)
+}
+.diagram .diagram-marker-text {
+  fill:var(--accent);
+  font-size:12px
+}
+.detail-section .diagram-flows {
+  margin:12px 0 0;
+  padding-left:24px
+}
+.detail-section .diagram-flows li {
+  font-size:14px;
+  margin:4px 0
+}
+.report {
+  margin:0 0 16px
+}
+.detail-section .report-title {
+  font:500 14px var(--mono);
+  color:var(--accent);
+  margin:0 0 4px
+}
+.report dl {
+  margin:0
+}
+.detail-section ul.evidence-list {
+  list-style:none;
+  padding:0;
+  margin-top:8px
+}
+.evidence-list li {
+  border-left:2px solid var(--border);
+  padding:4px 0 4px 14px;
+  margin:14px 0
+}
+.evidence-list strong {
+  display:block;
+  color:var(--text);
+  font:500 14px var(--mono)
+}
+.evidence-list span {
+  display:block
+}
+.evidence-list small {
+  display:block;
+  font:11px/1.7 var(--mono);
+  color:var(--muted)
+}
+.detail-section p.evidence-ci {
+  font-size:14px
+}
+.detail-section .ai-roles-list {
+  margin-top:4px
+}
+.detail-section .ai-examples li {
+  margin:4px 0
+}
+@media(max-width:700px) {
+  .diagram-wide {
+    display:none
+  }
+  .diagram-tall {
+    display:block
+  }
+  .diagram-frame {
+    padding:8px
+  }
+  .ai-roles-list {
+    grid-template-columns:1fr;
+    gap:2px
+  }
+  .ai-roles-list dd {
+    margin-bottom:10px
+  }
+  #detail-view>.detail-section {
+    margin:28px 0
+  }
+}
+.detail-demo {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 14px;
+  margin-top:14px;
+  font-size:13px;
+  color:var(--muted, inherit)
+}
+.demo-link {
+  font:600 13px var(--mono);
+  padding:6px 12px;
+  border:1px solid var(--accent);
+  border-radius:4px;
+  color:var(--accent);
+  text-decoration:none
+}
+.demo-link:hover,.demo-link:focus-visible {
+  background:var(--accent);
+  color:var(--bg, #fff)
 }
