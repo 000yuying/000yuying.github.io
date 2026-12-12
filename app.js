@@ -1,6 +1,7 @@
 import {siteConfig} from './site-config.js';
 import {resolveCommand} from './lib/terminal.js';
 import {workflow} from './lib/workflow.js';
+import {deployment,securityLayers,deploymentOverview,deploymentFlowLead} from './lib/security.js';
 import {resolveRoute,layoutDiagram} from './lib/project-detail.js';
 const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
@@ -53,23 +54,17 @@ function renderStack() {
     $('#stack-tree').append(details);
   }
 }
-function selectWorkflow(index) {
-  const step=workflow[index];$('#workflow-description').replaceChildren(node('h3','',step.title),node('p','',step.description));
-  for(const [i,button] of [...$('#workflow-steps').children].entries())button.setAttribute('aria-pressed',String(i===index));
+function renderSecurity(){
+  $('#security-title').textContent=deployment.title;$('#security-summary').textContent=deployment.summary;$('#security-flow-lead').textContent=deploymentFlowLead;$('#security-overview').replaceChildren(...deploymentOverview.map(item=>{const li=node('li');li.append(node('strong','',item.label),node('span','',item.text));return li;}));
+  const wide=layoutDiagram(deployment,'wide');const tall=layoutDiagram(deployment,'tall');
+  const flows=node('ol','diagram-flows');flows.append(...deployment.edges.map(edge=>node('li','',edge.label)));
+  $('#security-diagram').replaceChildren(diagramSvg(wide,deployment,'diagram-wide'),diagramSvg(tall,deployment,'diagram-tall'),flows);
+  $('#security-layers').replaceChildren(...securityLayers.map(layer=>{const item=node('li');item.append(node('h3','',layer.title),node('p','',layer.text));if(layer.why)item.append(node('p','security-why',layer.why));return item;}));
 }
-for(const [index,step] of workflow.entries()) {const button=node('button');button.type='button';button.append(node('small','',`$ ${step.command}`),node('span','',step.name));button.addEventListener('click',()=>selectWorkflow(index));$('#workflow-steps').append(button);}
-selectWorkflow(0);
+$('#workflow-cards').replaceChildren(...workflow.map((step,index)=>{const item=node('li',`workflow-card is-${step.owner}`);const head=node('div','workflow-card-head');head.append(node('span','workflow-card-no',String(index+1)),node('h4','',step.title));item.append(head,node('span','workflow-role',step.role),node('p','',step.text));return item;}));
+renderSecurity();
 function detailSection(label,title) {const section=node('section','detail-section');section.append(node('p','section-kicker',label),node('h2','',title));return section;}
 function list(items,className) {const ul=node('ul',className);ul.append(...items.map(item=>node('li','',item)));return ul;}
-function collaborationRoles() {
-  const roles=node('dl','ai-roles-list');
-  for(const role of collaboration.roles)roles.append(node('dt','',role.who),node('dd','',role.text));
-  return roles;
-}
-function renderCollaborationHome() {
-  const box=$('#ai-roles');if(!box||!collaboration)return;
-  box.replaceChildren(node('h3','','分工與審查'),collaborationRoles());
-}
 // SVG 只用 setAttribute 設定座標與固定 class；資料文字一律經 textContent 寫入。
 function diagramSvg(layout,architecture,className) {
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -84,12 +79,13 @@ function renderDetail(project) {
   const head=node('header','detail-head');const title=node('h1','',project.name);title.id='detail-title';head.append(node('p','section-kicker',`PROJECT / ${project.id.toUpperCase()}`),title,node('p','role',project.kind));
   const meta=node('div','detail-meta');const pill=node('span','pill',project.status.label);pill.title=`資料日期 ${project.status.asOf}`;meta.append(pill,tags(project));head.append(meta,node('p','',project.summary));if(project.demo){const demo=node('div','detail-demo');const go=node('a','demo-link',`${project.demo.label} ↗`);go.href=project.demo.url;go.target='_blank';go.rel='noopener noreferrer';demo.append(go,node('span','',project.demo.note));head.append(demo);}detail.append(head);
   const frame=node('div','window');const bar=node('div','window-bar');bar.append(traffic(),node('span','',`${project.id} / overview`),node('span','','點擊放大'));frame.append(bar,imageButton(project.screenshots[0],'detail-main-shot'));detail.append(frame);
-  const split=node('div','detail-split');const problem=detailSection('THE PROBLEM','使用情境');problem.append(node('p','',info.problem));
+  const split=node('div','detail-split');const problem=detailSection('THE PROBLEM','使用情境');problem.append(node('p','',info.problem));if(info.constraints?.length)problem.append(node('h3','','排班限制條件'),list(info.constraints));
   const features=detailSection('WHAT IT DOES','主要功能');features.append(list(project.features));split.append(problem,features);detail.append(split);
-  const operation=detailSection('WALKTHROUGH','操作流程');operation.classList.add('operation');operation.append(node('p','','選擇步驟，查看各階段的操作與處理方式。'));
+  const operation=detailSection('WALKTHROUGH','操作流程');operation.classList.add('operation');operation.append(node('p','',info.outcome||'選擇步驟，查看各階段的操作與處理方式。'));
   const controls=node('div','operation-controls');controls.setAttribute('role','group');controls.setAttribute('aria-label','操作流程步驟');const output=node('div','operation-output');output.setAttribute('aria-live','polite');
-  info.walkthrough.forEach((step,index)=>{const button=node('button','',step.title);button.type='button';button.setAttribute('aria-pressed',String(index===0));button.addEventListener('click',()=>{output.textContent=step.text;for(const sibling of controls.children)sibling.setAttribute('aria-pressed',String(sibling===button));});controls.append(button);});
-  output.textContent=info.walkthrough[0].text;operation.append(controls,output);detail.append(operation);
+  const showStep=step=>{const parts=[node('p','',step.text)];if(step.points?.length)parts.push(list(step.points));output.replaceChildren(...parts);};
+  info.walkthrough.forEach((step,index)=>{const button=node('button','',step.title);button.type='button';button.setAttribute('aria-pressed',String(index===0));button.addEventListener('click',()=>{showStep(step);for(const sibling of controls.children)sibling.setAttribute('aria-pressed',String(sibling===button));});controls.append(button);});
+  showStep(info.walkthrough[0]);operation.append(controls,output);detail.append(operation);
   const gallery=node('div','detail-gallery');for(const shot of project.screenshots.slice(1)){const figure=node('figure');figure.append(imageButton(shot),node('figcaption','',shot.alt));gallery.append(figure);}detail.append(gallery);
   const architecture=detailSection('ARCHITECTURE','系統架構');architecture.append(node('p','',info.architecture.summary));
   const wide=layoutDiagram(info.architecture,'wide');const tall=layoutDiagram(info.architecture,'tall');
@@ -130,5 +126,5 @@ try {
   const response=await fetch(asset('data/projects.json'));if(!response.ok)throw new Error('作品載入失敗');const manifest=await response.json();projects=manifest.projects.filter(project=>project.visibility!=='hidden');collaboration=manifest.collaboration||null;
   $('#project-total').textContent=String(projects.length).padStart(2,'0');
   $('#workspace-summary').textContent=manifest.updatedAt ? `最後更新：${manifest.updatedAt}` : '最後更新：尚未記錄';
-  renderProjects();renderStack();renderCollaborationHome();route();
+  renderProjects();renderStack();route();
 } catch {$('#project-error').hidden=false;}
