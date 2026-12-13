@@ -538,7 +538,7 @@ main {
 }
 .project-bottom {
   display:flex;
-  justify-content:space-between;
+  flex-wrap:wrap;
   align-items:center;
   margin-top:auto;
   padding-top:17px;
@@ -735,12 +735,6 @@ footer a {
   color:var(--muted);
   max-width:800px;
   font-size:15px;
-  margin-top:17px
-}
-.detail-meta {
-  display:flex;
-  align-items:center;
-  gap:12px;
   margin-top:17px
 }
 .pill {
@@ -1163,9 +1157,6 @@ dialog .window-bar button {
   .detail-head p:last-child,.detail-section p,.detail-section li {
     font-size:14px
   }
-  .detail-meta {
-    flex-wrap:wrap
-  }
   .detail-main-shot {
     overflow:auto
   }
@@ -1403,54 +1394,14 @@ dialog .window-bar button {
   font-size:13px;
   color:var(--muted, inherit)
 }
-.demo-link {
-  font:600 13px var(--mono);
-  padding:6px 12px;
-  border:1px solid var(--accent);
-  border-radius:4px;
+.detail-source-link {
   color:var(--accent);
-  text-decoration:none
-}
-.demo-link:hover,.demo-link:focus-visible {
-  background:var(--accent);
-  color:var(--bg, #fff)
+  text-underline-offset:3px
 }
 .section-lead {
   margin:0 0 4px;
   color:var(--muted);
   font-size:15px
-}
-#security .diagram-flows {
-  margin:12px 0 0;
-  padding-left:24px
-}
-#security .diagram-flows li {
-  font-size:14px;
-  margin:4px 0
-}
-.security-layers {
-  list-style:none;
-  padding:0;
-  margin:14px 0 0;
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:12px
-}
-.security-layers li {
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:4px;
-  background:var(--secondary)
-}
-.security-layers h3 {
-  font:500 14px var(--mono);
-  color:var(--accent);
-  margin:0 0 6px
-}
-.security-layers p {
-  margin:0;
-  font-size:14px;
-  line-height:1.75
 }
 .operation-output p {
   margin:0
@@ -1466,10 +1417,6 @@ dialog .window-bar button {
   font-size:18px;
   margin:12px 0 8px
 }
-.security-layers .security-why {
-  margin-top:8px;
-  color:var(--muted)
-}
 .security-subtitle {
   font:500 13px var(--mono);
   color:var(--muted);
@@ -1479,208 +1426,155 @@ dialog .window-bar button {
 #security .section-lead {
   margin-bottom:8px
 }
-#security .diagram .diagram-label {
-  font-size:16px
-}
-#security .diagram .diagram-sub {
-  font-size:13px
-}
-#security .diagram-flows {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
-  gap:4px 24px
-}
-@media (max-width:1100px) {
-  .security-layers {
-    grid-template-columns:repeat(2,minmax(0,1fr))
-  }
-  .security-layers li:last-child {
-    grid-column:1 / -1
-  }
-}
-@media (max-width:640px) {
-  .security-layers {
-    grid-template-columns:1fr
-  }
-}
-#security .diagram-flows {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px 28px;
-  padding-left:20px
-}
-#security .diagram-flows li {
-  margin:0 0 0 0
-}
-/* 流程摘要：七個等寬項目，依序由左而右、由上而下 */
-#security .diagram-flows {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px 24px;
-  padding-left:22px
-}
-@media (max-width:900px) {
-  #security .diagram-flows {
-    grid-template-columns:repeat(2,minmax(0,1fr))
-  }
-}
-@media (max-width:420px) {
-  #security .diagram-flows {
-    grid-template-columns:1fr
-  }
-}
-.security-layers {
-  gap:16px
-}
-.security-layers li {
-  padding:20px 22px
-}
-.security-layers h3 {
-  margin:0 0 10px
-}
-/* 平板寬度時橫向圖縮得太小，改用直向圖 */
-@media (max-width:900px) {
-  #security .diagram-wide {
-    display:none
-  }
-  #security .diagram-tall {
-    display:block
-  }
-}
-.workflow-cards {
-  list-style:none;
-  padding:0;
-  margin:18px 0 0;
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:40px
-}
-.workflow-card {
-  position:relative;
-  padding:20px 22px;
-  border:1px solid var(--border);
-  border-top:3px solid var(--accent);
-  border-radius:4px;
-  background:var(--secondary)
-}
-.workflow-card.is-agent {
-  border-top-color:var(--accent2)
-}
-.workflow-card:not(:last-child)::after {
-  content:"→";
-  position:absolute;
-  right:-28px;
-  top:50%;
-  transform:translateY(-50%);
-  color:var(--muted)
-}
-.workflow-card-head {
-  display:flex;
-  align-items:baseline;
-  gap:10px
-}
-.workflow-card-no {
-  font:500 14px var(--mono);
-  color:var(--muted)
-}
-.workflow-card h4 {
-  margin:0;
-  font-size:16px
-}
-.workflow-role {
-  display:inline-block;
-  margin:10px 0 12px;
-  font:500 12px var(--mono);
-  color:var(--accent)
-}
-.workflow-card.is-agent .workflow-role {
-  color:var(--accent2)
-}
-.workflow-card p {
-  margin:0;
-  font-size:14px;
-  line-height:1.75;
-  color:var(--muted)
-}
-@media (max-width:900px) {
-  .workflow-cards {
-    grid-template-columns:1fr;
-    gap:30px
-  }
-  .workflow-card:not(:last-child)::after {
-    content:"↓";
-    right:auto;
-    left:24px;
-    top:auto;
-    bottom:-26px;
-    transform:none
-  }
-}
-.security-overview {
-  list-style:none;
-  padding:0;
-  margin:20px 0 0;
-  display:grid;
-  gap:12px
-}
-.security-overview li {
-  display:grid;
-  grid-template-columns:140px 1fr;
-  gap:16px;
-  padding:14px 18px;
-  border:1px solid var(--border);
-  border-left:3px solid var(--accent);
-  border-radius:4px;
-  background:var(--secondary);
-  font-size:14px;
-  line-height:1.75
-}
-.security-overview strong {
-  color:var(--accent);
-  font-weight:600
-}
-.security-overview span {
-  color:var(--muted)
-}
-@media (max-width:640px) {
-  .security-overview li {
-    grid-template-columns:1fr;
-    gap:4px
-  }
-}
-/* 部署區塊：清單與補充卡片改為較輕的樣式 */
-#security .security-overview li {
-  background:transparent;
-  border:0;
-  border-bottom:1px solid var(--border);
-  border-radius:0;
-  padding:12px 0
-}
-#security .security-overview li:first-child {
-  border-top:1px solid var(--border)
-}
 .security-flow-lead {
   margin:10px 0 14px;
   font-size:14px;
   line-height:1.75;
   color:var(--muted)
 }
-#security .diagram-flows li {
-  font-size:13px;
-  color:var(--muted)
-}
-#security .security-layers {
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px
-}
-#security .security-layers li {
-  grid-column:auto;
-  background:transparent;
-  border:1px solid var(--border);
-  padding:18px 20px
-}
+
+/* PORTAL-S028／S035：狀態標籤、角色標籤與規則表共用既有主題。 */
+.workflow-status {display:inline-block;padding:1px 7px;font:12px/1.6 var(--sans);border:1px solid var(--accent);color:var(--accent);white-space:nowrap}
+.status-done {background:var(--accent);color:var(--bg)}
+.status-improving {border-style:dashed;border-color:var(--accent2);color:var(--accent2)}
+.status-planned {border-style:dotted;border-color:var(--muted);color:var(--muted)}
+#workflow-legend {display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 32px}
+.workflow-actor {display:inline-block;border:1px solid var(--border);padding:0 6px;font:12px/1.7 var(--mono);color:var(--accent);white-space:nowrap}
+.actor-me {background:var(--panel)}.actor-claude {border-color:var(--accent)}.actor-codex {border-color:var(--accent2);color:var(--accent2)}.actor-ci {border-style:dashed;color:var(--muted)}
+#workflow-guardrails {width:100%;border-collapse:collapse;font-size:14px}
+#workflow-guardrails th,#workflow-guardrails td {text-align:left;padding:14px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+#workflow-guardrails th {color:var(--accent);font-weight:500}
 @media (max-width:640px) {
-  #security .security-layers {
-    grid-template-columns:1fr
-  }
+  #workflow-guardrails,#workflow-guardrails tbody,#workflow-guardrails tr,#workflow-guardrails td {display:block}
+  #workflow-guardrails thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #workflow-guardrails tr {border-bottom:1px solid var(--border);padding:12px 0}
+  #workflow-guardrails td {border:0;padding:5px 0}
+  #workflow-guardrails td::before {content:attr(data-label);display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 }
+
+/* PORTAL-S035：04 與 05 兩張互動流程圖共用的切換鈕與說明面板。 */
+.diagram-toggle {display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+.diagram-toggle button {font:13px var(--sans);padding:6px 13px;color:var(--muted);min-height:36px}
+.diagram-toggle button[aria-pressed=true] {color:var(--accent);background:var(--panel);border-color:var(--accent)}
+.diagram-panel {padding:18px 20px;border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--secondary);font-size:14px;min-width:0;margin-top:18px}
+.diagram-panel-head {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.diagram-panel h4 {margin:0;font-size:18px;color:var(--text)}
+.diagram-panel dl {display:grid;grid-template-columns:minmax(6em,max-content) minmax(0,1fr);gap:10px 20px;margin:14px 0 0}
+.diagram-panel dt {color:var(--accent)}
+.diagram-panel dd {margin:0;line-height:1.8}
+.diagram-panel p {margin:8px 0 0}
+
+/* 04：七階段單列流程，格子等高，箭頭畫在格子之間，回饋弧線貼在流程下緣。 */
+.workflow-lifecycle {--flow-gap:24px}
+.workflow-case-lead {margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.75}
+.workflow-case-lead strong {color:var(--text);font-weight:500;margin-right:10px}
+.workflow-track {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--flow-gap)}
+.workflow-step {position:relative;display:flex;flex-direction:column;min-width:0}
+.workflow-step:not(:last-child)::after {content:'';position:absolute;top:50%;right:calc(-1 * var(--flow-gap) + 3px);width:calc(var(--flow-gap) - 6px);height:10px;margin-top:-5px;background:var(--accent);clip-path:polygon(0 4px,calc(100% - 6px) 4px,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,calc(100% - 6px) 6px,0 6px)}
+.workflow-stage {flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;padding:12px 10px;text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:4px;font:13px/1.5 var(--sans);color:var(--text)}
+.workflow-stage:hover {color:var(--text)}
+.workflow-stage[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.workflow-stage-no {font:12px var(--mono);color:var(--muted)}
+.workflow-stage[aria-pressed=true] .workflow-stage-no {color:var(--accent)}
+.workflow-stage-title {font-size:15px;font-weight:500}
+.workflow-stage-roles {display:flex;flex-wrap:wrap;gap:4px}
+.workflow-stage .workflow-status {margin-top:auto}
+.workflow-stage-case {display:flex;flex-direction:column;gap:10px;width:100%}
+.workflow-case-line {display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13px;line-height:1.55}
+.workflow-case-short {flex-basis:100%}
+.workflow-case-no {font:12px var(--mono);color:var(--accent)}
+.workflow-case-none {color:var(--muted)}
+.workflow-stage.is-empty {border-style:dashed;background:var(--secondary)}
+.workflow-stage.is-empty .workflow-stage-title {color:var(--muted)}
+.workflow-loop {position:relative;height:34px;margin:0 calc((100% - 6 * var(--flow-gap)) / 14);border:2px solid var(--accent);border-top:0;border-radius:0 0 10px 10px}
+.workflow-loop::before {content:'';position:absolute;left:-7px;top:-3px;width:12px;height:10px;background:var(--accent);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.workflow-loop-label {position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:0 10px;background:var(--bg);color:var(--accent);font-size:13px;white-space:nowrap}
+.workflow-loop-target {display:none}
+.workflow-flow {padding-bottom:14px}
+.workflow-panel-roles {display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--muted)}
+.workflow-panel-empty {color:var(--muted)}
+.workflow-panel-steps {list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px}
+.workflow-panel-steps li {padding-left:14px;border-left:2px solid var(--border)}
+.workflow-panel-steps p {margin:0;line-height:1.8}
+.workflow-panel-steps .workflow-panel-step-meta {display:flex;align-items:center;gap:8px;margin-bottom:4px}
+@media (max-width:1100px) and (min-width:701px) {
+  .workflow-lifecycle {--flow-gap:18px}
+  .workflow-stage {padding:10px 8px}
+  .workflow-stage-title {font-size:14px}
+}
+@media (max-width:700px) {
+  .workflow-track {grid-template-columns:1fr}
+  .workflow-step:not(:last-child)::after {top:auto;bottom:calc(-1 * var(--flow-gap) + 3px);right:auto;left:22px;width:10px;height:calc(var(--flow-gap) - 6px);margin:0;clip-path:polygon(4px 0,6px 0,6px calc(100% - 6px),100% calc(100% - 6px),50% 100%,0 calc(100% - 6px),4px calc(100% - 6px))}
+  .workflow-stage {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px;padding:12px 14px}
+  .workflow-stage > :not(.workflow-stage-no) {grid-column:2}
+  .workflow-stage-no {grid-row:1}
+  .workflow-stage-title {font-size:16px}
+  .workflow-stage .workflow-status {justify-self:start}
+  .workflow-loop {height:auto;margin:16px 0 0;border:1px dashed var(--accent);border-radius:4px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 10px}
+  .workflow-loop::before {position:static;content:'↺';width:auto;height:auto;background:none;clip-path:none;color:var(--accent)}
+  .workflow-loop-label {position:static;transform:none;padding:0;background:none;white-space:normal}
+  .workflow-loop-target {display:inline;color:var(--muted);font-size:13px}
+  .workflow-step .diagram-panel {margin:12px 0 0}
+  .diagram-panel dl {grid-template-columns:1fr;gap:2px}
+  .diagram-panel dd {margin-bottom:10px}
+  .diagram-panel dd:last-child {margin-bottom:0}
+}
+
+/* 05：三列部署流程，防護文字寫在連線上。 */
+.deploy-diagram {display:grid;gap:14px;margin-top:6px}
+.deploy-row {display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:16px;padding:16px;border:1px solid var(--border);border-radius:4px;background:var(--secondary)}
+.deploy-row-label {margin:0;font:500 14px var(--sans);color:var(--accent)}
+.deploy-flow {list-style:none;margin:0;padding:0;display:flex;align-items:stretch;min-width:0}
+.deploy-step {flex:0 1 150px;min-width:0;display:flex;flex-direction:column}
+.deploy-node {flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;width:100%;padding:10px 12px;text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:4px;font:13px/1.5 var(--sans);color:var(--text)}
+.deploy-node:hover {color:var(--text)}
+.deploy-node strong {font-size:14px;font-weight:500}
+.deploy-node-sub {font-size:12px;color:var(--muted)}
+.deploy-node[aria-pressed=true],.deploy-note-button[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.deploy-edge {flex:1 1 40px;min-width:36px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:4px;padding:0 6px}
+.deploy-edge-label {font-size:12px;line-height:1.45;color:var(--accent);text-align:center}
+.deploy-edge-label span {display:inline-block}
+.deploy-edge-line {height:10px;background:var(--accent);clip-path:polygon(0 4px,calc(100% - 7px) 4px,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,calc(100% - 7px) 6px,0 6px)}
+.deploy-note {grid-column:2}
+.deploy-note-button {font:13px var(--sans);padding:6px 12px;color:var(--muted);border-style:dashed;text-align:left}
+.deploy-panel {margin-top:4px}
+@media (max-width:1100px) and (min-width:701px) {
+  .deploy-row {grid-template-columns:1fr;gap:10px}
+  .deploy-note {grid-column:1}
+}
+@media (max-width:700px) {
+  .deploy-row {grid-template-columns:1fr;gap:10px;padding:14px}
+  .deploy-flow {flex-direction:column}
+  .deploy-step {flex:none}
+  .deploy-edge {flex:none;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px;min-height:30px;padding:4px 0 4px 18px}
+  .deploy-edge-line {flex:none;width:10px;height:24px;clip-path:polygon(4px 0,6px 0,6px calc(100% - 7px),100% calc(100% - 7px),50% 100%,0 calc(100% - 7px),4px calc(100% - 7px))}
+  .deploy-edge-label {text-align:left}
+  .deploy-note {grid-column:1}
+  .deploy-step .diagram-panel,.deploy-note .diagram-panel {margin:10px 0 0}
+}
+
+/* PORTAL-S029：作品閱讀與頁尾資訊 */
+.project-bottom a,.breadcrumb-link {display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--accent)}
+#implementation .tags {padding:0;margin-bottom:20px}
+#implementation .tags li {font-size:12px;margin:0}
+@media (max-width:640px) {
+  footer {padding-bottom:20px;font-size:12px}
+  footer a {display:inline-flex;align-items:center;min-height:44px}
+  .workspace-status {position:static;flex:0 0 100%;flex-wrap:wrap;padding:12px 0;font-size:13px;background:transparent}
+  .project-status,.pill,.project-bottom a,.breadcrumb-link {font-size:13px}
+  .project-status {white-space:normal;overflow-wrap:anywhere}
+  .project-titlebar,.project-card .tags li,#detail-view .window-bar,.detail-section .section-kicker {font-size:12px}
+  .detail-main-shot img {min-width:0;max-width:100%}
+  .operation-controls button {min-height:44px}
+}
+
+/* 卡片影片沿用原截圖比例，保留封面與可用鍵盤操作的放大入口。 */
+.project-preview {position:relative;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--bg)}
+.project-preview video {display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media(min-width:1500px) {.project-preview video {aspect-ratio:16/9}}
+.project-preview video {cursor:zoom-in}
+.preview-expand {position:absolute;left:8px;bottom:8px;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:3px;background:var(--bg);color:var(--text);font:inherit;font-size:12px;cursor:zoom-in}
+.preview-expand:focus-visible {outline:2px solid var(--accent);outline-offset:-4px}
+#expanded-video {display:block;width:100%;max-height:calc(90dvh - 56px);object-fit:contain;background:#000}
+#video-caption {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#video-dialog .window-bar button {min-height:44px;flex-shrink:0}
