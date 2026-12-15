@@ -63,15 +63,15 @@
       "screenshots": [
         {
           "src": "assets/projects/shiftflow-1.jpg",
-          "alt": "ShiftFlow 週班表：摘要卡顯示 42 人次排班、所有班次都排足人數，下方為 12 位員工的一週早中晚班表"
+          "alt": "ShiftFlow 週班表：上方顯示本週班表已排滿、共 42 人次、12 位員工，下方依員工列出一週早班、中班、晚班"
         },
         {
           "src": "assets/projects/shiftflow-2.jpg",
-          "alt": "ShiftFlow 週班表特寫：本週排班摘要與每日各班別的排班結果"
+          "alt": "ShiftFlow 週班表依時段檢視：早班、中班、晚班每天各需 2 人，格內列出排到的員工與是否已排足"
         },
         {
           "src": "assets/projects/shiftflow-3.jpg",
-          "alt": "ShiftFlow 需求管理頁：設定一週每天早班、中班、晚班的需求人數"
+          "alt": "ShiftFlow 人力需求頁：設定一週每天早班、中班、晚班的需求人數"
         }
       ],
       "highlights": [
@@ -250,15 +250,15 @@
       "screenshots": [
         {
           "src": "assets/projects/flowerp-1.jpg",
-          "alt": "FlowERP 庫存總覽儀表板：庫存品項、今日入庫、低庫存與待確認入庫卡片，近 30 天入庫長條圖及低庫存提醒"
+          "alt": "FlowERP 儀表板：庫存品項、今日入庫、低庫存與待確認入庫四項統計，近 30 天入庫件數長條圖及低庫存提醒"
         },
         {
           "src": "assets/projects/flowerp-2.jpg",
-          "alt": "FlowERP 點收入庫：入庫單逐項填寫實收數量、儲位與品況，數量不符時標示與預計不符"
+          "alt": "FlowERP 點收入庫：輸入入庫單號帶出預計到貨，逐項填寫實收數量與儲位，並標示與預計是否相符"
         },
         {
           "src": "assets/projects/flowerp-3.jpg",
-          "alt": "FlowERP 近 30 天入庫件數長條圖，含每日平均線與單日件數"
+          "alt": "FlowERP 商品庫存表：列出編號、名稱、供應商、庫存與安全庫存，缺貨與庫存充足以狀態標籤區分"
         }
       ],
       "highlights": [
@@ -464,15 +464,15 @@
       "screenshots": [
         {
           "src": "assets/projects/pocketpos-1.jpg",
-          "alt": "PocketPOS 收銀台：商品實拍照片格與帳單欄，3 件合計 $210，實收 $500 找零 $290"
+          "alt": "PocketPOS 收銀台：咖啡商品實拍照片格與本筆帳單，合計 $330，現金實收 $500，旁為快速金額與數字鍵盤"
         },
         {
           "src": "assets/projects/pocketpos-2.jpg",
-          "alt": "PocketPOS 帳單欄與現金收款區特寫：數量調整、快速金額按鈕與收款按鈕"
+          "alt": "PocketPOS 交易紀錄：此裝置保存的交易，列出金額、品項、實收與找零"
         },
         {
           "src": "assets/projects/pocketpos-3.jpg",
-          "alt": "PocketPOS 甜點分類商品格：檸檬塔、草莓蛋糕、巧克力蛋糕等實拍照片與售價"
+          "alt": "PocketPOS 甜點分類商品格：檸檬塔、草莓蛋糕、巧克力蛋糕等實拍照片與售價，右側為本筆帳單"
         }
       ],
       "highlights": [
@@ -639,11 +639,11 @@
       "screenshots": [
         {
           "src": "assets/projects/minimarket-1.jpg",
-          "alt": "MiniMarket 購物首頁：商品分類、本週主打咖啡豆橫幅、快沒貨提醒與商品實拍照片卡片"
+          "alt": "MiniMarket 購物首頁：商品分類選單、「好茶、好豆子，和每天的小東西」主標與咖啡豆、茶葉、橄欖油實拍照片"
         },
         {
           "src": "assets/projects/minimarket-2.jpg",
-          "alt": "MiniMarket 店家後台摘要卡（新訂單、備貨中、已完成、需要補貨）與近 14 天訂單長條圖"
+          "alt": "MiniMarket 店家後台：新訂單、備貨中、已完成與需要補貨摘要，以及近 14 天訂單長條圖"
         },
         {
           "src": "assets/projects/minimarket-3.jpg",
