@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-26",
   "collaboration": {
     "status": "草稿，待本人確認",
     "roles": [
@@ -946,6 +946,190 @@
       "preview": {
         "src": "assets/projects/seclab-preview.mp4",
         "alt": "Security Lab 從課程庫開啟 TCP 課程，播放三向交握互動圖解"
+      }
+    },
+    {
+      "id": "lifedesk",
+      "name": "Lifedesk",
+      "kind": "Obsidian 外掛",
+      "cardSummary": "把 Obsidian 變成個人工作台的外掛：待辦、行事曆、習慣和專案進度放在一起，每筆資料都是電腦裡的 Markdown 檔。",
+      "status": {
+        "label": "0.1.0 已公開",
+        "asOf": "2026-12-26",
+        "source": "obsidian-lifedesk main：0.1.0 已發布到 GitHub Releases，尚未上架 Obsidian 社群市集"
+      },
+      "features": [
+        "打一行字新增任務，日期、優先級、專案和重複規則會自動填好",
+        "同一份任務可以切換表格、看板和月曆",
+        "大專案可以用 Backlog、Sprint 和看板管理，工作項目會自動編號",
+        "預設只開基本待辦，其他功能需要時再打開",
+        "介面有繁體中文和英文，外掛沒有連線功能"
+      ],
+      "summary": "Lifedesk 用 Obsidian 當基底，加上類似 Notion 的資料庫，以及類似 Jira 的 Backlog、Sprint 和看板。任務直接存成 Markdown 檔，停用外掛後還是能讀。我決定功能方向、取捨和用詞，程式、測試和 README 初稿由 AI Agent 完成。",
+      "tech": [
+        "TypeScript",
+        "Obsidian API",
+        "Markdown",
+        "esbuild",
+        "Node.js"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/projects/lifedesk-1.jpg",
+          "alt": "Lifedesk 首頁：快速新增、今天要做的事、本週習慣與專案進度"
+        },
+        {
+          "src": "assets/projects/lifedesk-2.jpg",
+          "alt": "Lifedesk 任務表格：狀態、期限、優先級與專案欄位"
+        },
+        {
+          "src": "assets/projects/lifedesk-3.jpg",
+          "alt": "Lifedesk 工作項目頁面：左邊寫內容和子任務，右邊改狀態、優先級與期限"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "重複任務中途失敗，不會弄丟下一次",
+          "problem": "完成重複任務要改兩個檔案：把這次標成完成，再建立下一次。舊版先標完成，如果接著程式中斷，重複規則就不見了。我請另一個 AI Agent 檢查程式時發現這個問題。",
+          "approach": "先建立下一次，再把這次標成完成。同一個檔案的寫入會排隊執行，連點也只會建立一次。如果標成完成時出錯，剛建立的檔案會收回；如果上次中斷時已經建好，就直接沿用。",
+          "tradeoff": "檔案沒有資料庫的交易可以用，所以中斷後可能會暫時同時看到這次和下一次，需要再按一次完成。"
+        },
+        {
+          "title": "沒有伺服器，也能處理重複的編號",
+          "problem": "工作項目會自動編號，例如 ACC-12。兩台裝置離線時各自新增，同步後可能出現一樣的編號。",
+          "approach": "每次載入都從檔案找出重複的編號，在專案頁提示。使用者按「處理」後，預設由較早建立的保留原編號，另一個換新編號。",
+          "tradeoff": "沒辦法事先避免重複，要等檔案同步後才會發現，也需要使用者確認。"
+        },
+        {
+          "title": "設定檔損壞時，用備份還原",
+          "problem": "設定存在一個 JSON 檔裡。同步到一半或當機時，檔案可能不完整，直接用預設值蓋過去會遺失原本的設定。",
+          "approach": "每次正常啟動都會備份設定。讀不到有效內容時，先另存損壞的原檔，再用備份還原，沒有備份才用預設值。原檔還沒另存成功之前，不會寫入新的設定。",
+          "tradeoff": "備份是上次啟動時的版本，之後改過的設定可能要重新調整。備份也不包含筆記，仍要自己備份整個資料夾。"
+        }
+      ],
+      "detail": {
+        "problem": "待辦、行事曆、筆記和專案進度分散在不同工具時，要來回切換才看得完整。Lifedesk 把這些放進 Obsidian，日常小事用簡單的待辦，要分階段完成的事再打開專案管理。功能方向、取捨和用詞由我決定，程式和測試由 AI Agent 完成。",
+        "constraints": [
+          "給一個人使用，沒有帳號、權限和多人即時編輯。",
+          "外掛本身不會同步，需要搭配 Obsidian Sync 或 iCloud。",
+          "到期提醒只有在 Obsidian 開著時才會出現。",
+          "還沒上架 Obsidian 社群市集，目前要從 GitHub 下載安裝。",
+          "這是個人專案，不是 Obsidian 的官方產品。"
+        ],
+        "walkthrough": [
+          {
+            "title": "打一行字新增任務",
+            "text": "在首頁輸入「繳電費 明天 !高 #居家」，按 Enter 就會建立任務，期限、優先級和專案都會填好。輸入框下方會先顯示它看懂了什麼。"
+          },
+          {
+            "title": "換個方式看任務",
+            "text": "同一份任務可以用表格、看板或月曆看。拖曳看板卡片會改狀態，在行事曆拖到另一天會改期限。"
+          },
+          {
+            "title": "分階段完成大專案",
+            "text": "先把要做的事放進 Backlog，再排進 Sprint。每天在看板更新進度，結束時把沒做完的移到下一個 Sprint 或放回 Backlog。"
+          }
+        ],
+        "architecture": {
+          "summary": "畫面和編號、日期、排序等規則分開寫。規則不依賴 Obsidian，可以直接用 Node.js 測試；任務統一由資料層透過 Obsidian API 寫進 Markdown 檔。",
+          "nodes": [
+            {
+              "id": "ui",
+              "label": "Obsidian 畫面",
+              "sub": "首頁 / 表格 / 看板",
+              "col": 0,
+              "row": 0
+            },
+            {
+              "id": "rules",
+              "label": "規則模組",
+              "sub": "日期 / 編號 / 排序",
+              "col": 0,
+              "row": 1
+            },
+            {
+              "id": "store",
+              "label": "資料層",
+              "sub": "讀寫任務與範本",
+              "col": 1,
+              "row": 0
+            },
+            {
+              "id": "api",
+              "label": "Obsidian API",
+              "sub": "檔案 / 屬性索引",
+              "col": 2,
+              "row": 0
+            },
+            {
+              "id": "files",
+              "label": "Markdown 檔",
+              "sub": "屬性與筆記內容",
+              "col": 3,
+              "row": 0
+            }
+          ],
+          "edges": [
+            {
+              "from": "ui",
+              "to": "rules",
+              "label": "解析輸入的文字，計算日期、編號和排序"
+            },
+            {
+              "from": "ui",
+              "to": "store",
+              "label": "新增任務或修改欄位"
+            },
+            {
+              "from": "store",
+              "to": "api",
+              "label": "同一個檔案的欄位修改依序執行"
+            },
+            {
+              "from": "api",
+              "to": "files",
+              "label": "把欄位寫進檔案開頭的屬性，筆記內容保留在同一個檔案"
+            }
+          ],
+          "reasons": [
+            "Markdown 檔：任務和筆記放在一起，不用外掛也能閱讀和搬移，代價是沒有資料庫的交易和唯一限制。",
+            "TypeScript，不用前端框架：畫面直接使用 Obsidian 提供的元件和 API，執行時不需要另外的套件。",
+            "規則和畫面分開：日期、重複規則、編號和排序不用打開 Obsidian 就能測試。"
+          ]
+        },
+        "verification": {
+          "basis": "依 obsidian-lifedesk 的 main 分支（0.1.0，2026-12-26）。",
+          "items": [
+            {
+              "label": "npm test",
+              "result": "61 項通過，涵蓋日期與重複規則、編號、排序、中英文、設定檔損壞和極端輸入",
+              "source": "obsidian-lifedesk test/",
+              "asOf": "2026-12-26"
+            },
+            {
+              "label": "TypeScript 型別檢查",
+              "result": "tsc --noEmit 通過",
+              "source": "obsidian-lifedesk tsconfig.json",
+              "asOf": "2026-12-26"
+            },
+            {
+              "label": "實際操作環境",
+              "result": "在獨立的測試資料夾，用腳本操作 macOS 的 Obsidian 1.16.2；最後幾次修改只重跑受影響的部分。Windows、Linux、真的手機和跨裝置同步還沒試過",
+              "source": "obsidian-lifedesk README.md",
+              "asOf": "2026-12-26"
+            }
+          ],
+          "ci": "目前沒有設定 CI，測試在本機執行，也還沒有做過專業的資安稽核。"
+        }
+      },
+      "accent": "#7A4DD8",
+      "preview": {
+        "src": "assets/projects/lifedesk-preview.mp4",
+        "alt": "Lifedesk 把任務卡片拖到「完成」欄"
+      },
+      "repo": {
+        "url": "https://github.com/000yuying/obsidian-lifedesk",
+        "label": "GitHub 原始碼"
       }
     }
   ]

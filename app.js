@@ -40,7 +40,7 @@ const previews=createProjectPreviews({asset,imageButton});
 const detailPreviews=createProjectPreviews({asset,imageButton});
 function renderProjects() {
   previews.clear();
-  const selected=projects.filter(p=>(filter==='all'||(filter==='tools' ? ['office','seclab'].includes(p.id) : !['office','seclab'].includes(p.id)))&&(!technology||p.tech.includes(technology)));
+  const selected=projects.filter(p=>(filter==='all'||(filter==='tools' ? ['office','seclab','lifedesk'].includes(p.id) : !['office','seclab','lifedesk'].includes(p.id)))&&(!technology||p.tech.includes(technology)));
   const cards=selected.map(project=>{
     const card=node('article','project-card');card.id=`card-${project.id}`;
     const bar=node('div','project-titlebar');const file=node('span','project-file');file.append(traffic());bar.append(file,node('span','project-status',project.status.label));
@@ -92,7 +92,7 @@ function renderDetail(project) {
     actions.append(externalLink(project.repo.label,project.repo.url,'detail-source-link'));
     detail.append(actions);
   }
-  const split=node('div','detail-split');const problem=detailSection('THE PROBLEM','使用情境');problem.append(node('p','',info.problem));if(info.constraints?.length)problem.append(node('h3','','排班限制條件'),list(info.constraints));
+  const split=node('div','detail-split');const problem=detailSection('THE PROBLEM','使用情境');problem.append(node('p','',info.problem));if(info.constraints?.length)problem.append(node('h3','',project.id==='shiftflow'?'排班限制條件':'使用限制'),list(info.constraints));
   const features=detailSection('WHAT IT DOES','主要功能');features.append(list(project.features));split.append(problem,features);detail.append(split);
   const operation=detailSection('WALKTHROUGH','操作流程');operation.id='operation';operation.classList.add('operation');operation.append(node('p','',info.outcome||'選擇步驟，查看各階段的操作與處理方式。'));
   const controls=node('div','operation-controls');controls.setAttribute('role','group');controls.setAttribute('aria-label','操作流程步驟');const output=node('div','operation-output');output.setAttribute('aria-live','polite');
